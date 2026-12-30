@@ -1,0 +1,36 @@
+<!--tauceti-status:v1 {"roadmap":"ClassifyingSpaces","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359","ts":"2026-12-29T08:33:28Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"}],"readme_sha":"bc1e0eca0497b3031a0241d849aff12d4ab11af26cd43fc44c073f627f7c5b88","roadmap":"ClassifyingSpaces","to_sha":"400c973755de58fa2b4774520d5ba0c5e58c7359"}-->
+# Status: ClassifyingSpaces
+
+This file documents the status of the ClassifyingSpaces roadmap up until `400c973` (2026-12-29T08:33:28Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Both layers are done. Layer 1 has maps into aspherical spaces, pointed uniqueness with pointed comparisons to both pinned models, and the adjunction. Layer 2 has the (co)homology of any Hausdorff CW `K(G, 1)` with trivial and with local coefficients. The degree-one formula and the on-the-nose examples, the last open pieces, are now proved.
+
+### Named results
+
+- **Local-coefficient (co)homology of a CW `K(G, 1)` is group (co)homology (Hatcher, Section 3.H)** — for a representation `A` of `G`, homology with coefficients in the local system of `A ∘ Ψ` [is `Hₙ(G, A)`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/TwistedGroupHomology.html#TauCeti.IsAspherical.twistedHomologyIsoGroupHomology), and cohomology with values in `N` [is `Hⁿ(G, Homₖ(A, N))`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/TwistedGroupHomology.html#TauCeti.IsAspherical.twistedCohomologyIsoGroupCohomology). Both are natural in the coefficients, compatible with connecting maps, and reduce to the trivial-coefficient comparisons.
+- **The (co)homology of a CW `K(G, 1)` is the (co)homology of `G`** — [`Hₙ(X; k) ≅ Hₙ(G, k)`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/Aspherical/Homology.html#TauCeti.IsAspherical.singularHomologyIsoGroupHomology) and [`Hⁿ(X; M) ≅ Hⁿ(G, M)`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/Aspherical/Cohomology.html#TauCeti.IsAspherical.singularCohomologyIsoGroupCohomology) are definite maps. They are fixed by `Ψ`, natural in maps of aspherical complexes, and computed by any map inducing `Ψ`, pointed or not.
+- **The degree-one formula and `H₁(X; ℤ) ≅ Gᵃᵇ`** — the comparison [sends a loop `γ` to the class of the `1`-cycle `Ψ(γ)⁻¹`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/Aspherical/FirstHomology.html#TauCeti.IsAspherical.singularHomologyIsoGroupHomology_hom_loopClass). Composed with Hurewicz, it is [the abelianization of `Ψ` followed by negation](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/Aspherical/FirstHomology.html#TauCeti.IsAspherical.H1AddEquivOfIsTrivial_singularHomologyIsoGroupHomology_hurewiczHomologyAddEquiv). The circle check confirms the sign.
+- **Pointed uniqueness of `K(G, 1)` spaces (Hatcher's Theorem 1B.8)** — two aspherical Hausdorff CW complexes are [homotopy equivalent by a pointed equivalence inducing any prescribed isomorphism of fundamental groups](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/Uniqueness.html#TauCeti.IsAspherical.exists_basedHomotopyEquiv). Hatcher's Proposition 1B.9, the classification of pointed maps into an aspherical space by homomorphisms, [is also proved](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/MapsToAspherical.html#TauCeti.pointedHomotopyEquivMonoidHom).
+- **The fundamental group is left adjoint to the classifying space** — on path-connected Hausdorff CW complexes in the pointed homotopy category, [maps `X → BG` correspond to homomorphisms `π₁(X) → G`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/Adjunction.html#TauCeti.fundamentalGroupClassifyingSpaceAdjunction).
+
+### Notable definitions and infrastructure
+
+- **Pointed comparisons with both models.** Each CW `K(G, 1)` has [a pointed homotopy equivalence to Milnor's `BG` inducing `Ψ`](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/Uniqueness.html#TauCeti.IsAspherical.classifyingSpaceHomotopyEquiv) and [one to the cellular classifying space of a presentation](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/Uniqueness.html#TauCeti.IsAspherical.homotopyEquivCellularClassifyingSpace). Each is unique up to pointed homotopy, and the two are compatible. Every Layer 2 comparison is defined through the first.
+- **Local systems of representations are pulled back from `BG`.** The local system of `A ∘ Ψ` is [the pullback of `A`'s local system on Milnor's model](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/TwistedGroupHomology.html#TauCeti.ofRepresentationIsoPullbackClassifyingSpaceLocalSystem), naturally in `A`. This moves the computations for Milnor's model to an arbitrary `K(G, 1)`.
+- **Lifted loops in a resolution.** In a contractible cover, a chain lifting a loop with boundary `h • e − e` [represents the class of `[h]` in group homology](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/Singular/ModuleChains/LiftedLoop.html#IsQuotientCoveringMap.singularHomologyIsoGroupHomology_loopClass_eq_H1π). This is what makes degree-one classes computable for any covering model.
+
+### Roadmap coverage
+
+Layer 1 is done: items 1.1 to 1.4 are proved, and 1.3 includes both pointed comparisons the roadmap asks for. Free homotopy classes are also classified by conjugacy classes of homomorphisms. Layer 2 is done. In 2.1, the comparison is canonical and natural, transforms correctly under a change of `Ψ`, and satisfies the degree-one clause. On Milnor's model the two pinned `H₁` isomorphisms [differ by a sign](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/Homology/Loop.html#TauCeti.classifyingSpaceSingularHomologyIsoGroupHomology_int_one_eq_neg). Item 2.2 has every clause, including the Bockstein. Item 2.3 has naturality, connecting maps and the trivial-representation case. The pinned torus and wedge-of-circles isomorphisms [are](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/ClassifyingSpace/Torus.html#TauCeti.torusSingularHomologyIsoGroupHomology_eq_singularHomologyIsoGroupHomology) the 2.1 comparisons on the nose.
+
+## The frontier
+
+- **Nothing remains within the roadmap's scope.** Every item of the README's completion list is held by the tree index.
+- **Geometric `K(G, 1)`s beyond the pinned models.** The README expects other roadmaps to use Layer 2 with their own models, such as surface groups or right-angled Artin groups. The Klein bottle is [shown to be aspherical](https://taucetiproject.org/docs/TauCeti/AlgebraicTopology/KleinBottle/HomotopyGroup.html#TauCeti.KleinBottle.isAspherical), but no lemma was found that computes its homology through the Layer 2 comparison. That would be a natural first consumer.
+- **Downstream uses of Layer 1.** The algebraic-topology roadmap's items 8.8 and 8.14 are meant to obtain their classifications of maps from items 1.1 and 1.2. Whether they do so yet is not assessed here.

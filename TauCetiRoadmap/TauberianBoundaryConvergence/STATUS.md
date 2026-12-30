@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"TauberianBoundaryConvergence","to_sha":"42c232351753f8efa24db70069ad189c0c6b22a0","ts":"2026-12-24T19:58:16Z"}-->
+# Status: TauberianBoundaryConvergence
+
+This file documents the status of the TauberianBoundaryConvergence roadmap up until `42c2323` (2026-12-24T19:58:16Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All three targets are proved: Newman's bounded-complex Tauberian theorem (N1), the ordered Dirichlet endpoint at `s = 1` (N2), and the ordered Euler product of a nontrivial Dirichlet `L`-function at `s = 1` (N3). Real cutoffs, finite deletions, the cutoff comparisons and every rejection test in the README are proved as well. Nothing in the roadmap's own scope remains open.
+
+### Named results
+
+- **Newman's Tauberian theorem** — if `f` is measurable and bounded on `[0, ∞)` and its Laplace transform extends holomorphically to an open set containing the closed right half-plane, then `∫₀ᵀ f → G(0)`. This is [`newmanLaplace_tendsto_integral`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Newman/Tauberian.html#TauCeti.LSeries.newmanLaplace_tendsto_integral). Continuity up to the boundary is [not enough](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/Newman/ContinuousBoundary.html#TauCeti.LSeries.exists_bounded_continuousOn_laplace_not_tendsto_intervalIntegral) for this conclusion.
+- **The bounded Dirichlet endpoint** — if `a` is bounded from `n = 1` on and its `L`-series continues to a holomorphic `F` on a neighbourhood of `Re s ≥ 1`, then the ordered sums `∑_{1≤n≤N} a n / n` tend to `F(1)`. This is [`boundedDirichlet_tendsto_ordered_at_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/BoundaryConvergence/Endpoint.html#TauCeti.LSeries.boundedDirichlet_tendsto_ordered_at_one). The neighbourhood is needed, because [continuous boundary values do not suffice](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/BoundaryConvergence/ContinuousBoundary.html#TauCeti.LSeries.exists_bounded_continuousOn_LSeries_not_tendsto_sum_Icc_div).
+- **The ordered Euler product at `s = 1`** — for a nontrivial character `χ` of positive level, `∏_{p≤B} (1 − χ(p)/p)⁻¹ → L(χ, 1)`. This is [`tendsto_prod_primesLE_inv_LFunction_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/BoundaryConvergence/DirichletEulerProduct.html#DirichletCharacter.tendsto_prod_primesLE_inv_LFunction_one). It also holds [along real cutoffs](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/BoundaryConvergence/DirichletEulerProduct.html#DirichletCharacter.tendsto_prod_primesLE_natFloor_inv_LFunction_one). Deleting the primes of a finite set `S` [multiplies the limit by `∏_{p∈S} (1 − χ(p)/p)`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/BoundaryConvergence/DirichletEulerProduct.html#DirichletCharacter.tendsto_prod_primesLE_filter_notMem_inv_LFunction_one).
+- **The Euler logarithm across `Re s = 1`** — for nontrivial `χ`, some open neighbourhood of `Re s ≥ 1` carries a holomorphic `F` with `exp F = L(χ, ·)` that agrees with the Euler-log series where `Re s > 1`. This is [`exists_differentiableOn_exp_eq_LFunction`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/DirichletEulerLog.html#DirichletCharacter.exists_differentiableOn_exp_eq_LFunction). It comes from a general theorem that extends logarithms across a boundary line, not from the ball-by-ball patching the README sketched.
+- **Euler products along slowly growing cutoffs** — for local coefficients of modulus at most `1` and cutoffs with `log B(k+1) / log B k → 1`, the products along `B k` converge [exactly when the full ordered product does](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/BoundaryConvergence/OrderedEulerProduct.html#TauCeti.LSeries.tendsto_prod_primesLE_inv_comp_iff_of_tendsto_log_div). Faster cutoffs can fail: signs that alternate on squaring blocks give products that [have no ordered limit](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/BoundaryConvergence/SquaringCutoff.html#TauCeti.LSeries.not_tendsto_prod_primesLE_squaringBlockSign_inv), even though they converge along `2^{4^m}`.
+
+### Notable definitions and infrastructure
+
+- **The Euler-log coefficients** — [`eulerLogCoeff`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/DirichletEulerLog.html#DirichletCharacter.eulerLogCoeff) is `χ(n)Λ(n)/log n`. It is bounded by `1`, so the bounded endpoint applies to it directly.
+- **From ordered prime sums to ordered products** — [`tendsto_prod_primesLE_inv_of_tendsto_sum_primesLE_div`](https://taucetiproject.org/docs/TauCeti/NumberTheory/LSeries/BoundaryConvergence/PrimeSum.html#TauCeti.LSeries.tendsto_prod_primesLE_inv_of_tendsto_sum_primesLE_div) turns convergent prime sums `∑_{p≤B} c(p)/p` into convergent Euler products along any cutoffs tending to infinity. A cutoff question about products therefore reduces to the same question about sums.
+- **Finite modification of limits** — [`Finset.tendsto_sum_congr_finset_iff`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/FiniteModification.html#Finset.tendsto_sum_congr_finset_iff) and its [product form](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/FiniteModification.html#Finset.tendsto_prod_congr_finset_iff) say that changing a family on a finite set preserves convergence of its finite sums or products along finset filters, with an explicit correction to the limit. The roadmap's finite coefficient-change rule for ordered harmonic sums is now a special case.
+
+### Roadmap coverage
+
+N1 is done. N2 is done, including the step-function Laplace identity, linearity, uniqueness, finite coefficient changes and the real-to-natural cutoff equivalence. N3 is done. It has the coefficient API, the glued Euler logarithm, the ordered product and its finite-deletion form, change of deleted set, conjugation, change of level, and real cutoffs for both the products and the series. Comparison along cofinal prime bounds is proved for slowly growing cutoffs and shown to fail for arbitrary cofinal bounds. The README's rejection tests (alternating coefficients, the trivial character, continuous boundary data) are all proved.
+
+## The frontier
+
+- **Arbitrary cofinal bounds, as the README words them** — the squaring-block counterexample rules out a two-way comparison for general unimodular coefficients. For nontrivial characters the full limit is proved, so every cofinal subsequence converges anyway. The slowly-growing theorem is the right reading of this request, and nothing further looks reachable as literally stated.
+- **Downstream consumers** — the README names OrthogonalTamagawaAndLatticeMass 1.4 as the consumer of N2/N3 for the signed quadratic-character endpoint. That work belongs to that roadmap, and nothing here establishes it.
+- **Archival** — with N1–N3, the real-cutoff forms and the rejection tests all proved, this roadmap looks ready to move to Completed.
